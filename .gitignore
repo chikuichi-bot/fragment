@@ -13,3 +13,6 @@ android/key.properties
 android/keystore/
 *.jks
 *.keystore
+
+# Local Xcode archives / build products
+build/
