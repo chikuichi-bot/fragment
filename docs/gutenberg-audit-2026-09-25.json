@@ -1,0 +1,137 @@
+{
+  "input": 192096,
+  "kept": 92909,
+  "dropped": 99187,
+  "reasons": {
+    "cut": 4604,
+    "meta": 356,
+    "short": 578,
+    "dup": 93649
+  },
+  "samples": {
+    "dup": [
+      {
+        "quote": "“Press closer, little Nightingale,” cried the Tree, “or the Day will come before the rose is finished.”",
+        "title": "The Happy Prince, and Other Tales",
+        "author": "Oscar Wilde"
+      },
+      {
+        "quote": "We do not remember to have ever seen one of them perfectly awake, except at feeding-time.",
+        "title": "Mudfog and Other Sketches",
+        "author": "Charles Dickens"
+      },
+      {
+        "quote": "I have backed that gentleman to the amount of eighteenpence.’",
+        "title": "Mudfog and Other Sketches",
+        "author": "Charles Dickens"
+      },
+      {
+        "quote": "Indeed upon some occasions, such as a pic-nic or a water-party, their lovingness is even more developed, as we had an opportunity last summer of observing in pe",
+        "title": "Sketches of Young Couples",
+        "author": "Charles Dickens"
+      },
+      {
+        "quote": "If they examined their own hearts, they would, perhaps, find at the bottom of all this, more self-love and egotism than they think of.",
+        "title": "Sketches of Young Couples",
+        "author": "Charles Dickens"
+      }
+    ],
+    "short": [
+      {
+        "quote": "Saved at Clerkenwell, January 12th, 1889.",
+        "title": "In Darkest England, and the Way Out",
+        "author": "William Booth"
+      },
+      {
+        "quote": "VAN WAGENEN | +--------------------------------+",
+        "title": "In the Bishop's Carriage",
+        "author": "Miriam Michelson"
+      },
+      {
+        "quote": "Vanderpoel was rereading Betty's letters.",
+        "title": "The Shuttle",
+        "author": "Frances Hodgson Burnett"
+      },
+      {
+        "quote": "Children's games are always interesting.",
+        "title": "The Chinese Boy and Girl",
+        "author": "Isaac Taylor Headland"
+      },
+      {
+        "quote": "Russians were, perhaps unfairly, dissatisfied.",
+        "title": "A. W. Kinglake: A Biographical and Literary Study",
+        "author": "William Tuckwell"
+      }
+    ],
+    "cut": [
+      {
+        "quote": "He gave me a searching look, and in a benevolent, heavy-uncle manner asked point blank:",
+        "title": "The Shadow Line: A Confession",
+        "author": "Joseph Conrad"
+      },
+      {
+        "quote": "Once, when the chops came on, Buck said absently,",
+        "title": "Emma McChesney and Co.",
+        "author": "Edna Ferber"
+      },
+      {
+        "quote": "To those of her business colleagues whose habit it was to lounge in the hotel window with sneering comment upon the small-town procession as it went by, Emma Mc",
+        "title": "Emma McChesney and Co.",
+        "author": "Edna Ferber"
+      },
+      {
+        "quote": "Emma McChesney, radiating good will and energy, went on:",
+        "title": "Emma McChesney and Co.",
+        "author": "Edna Ferber"
+      },
+      {
+        "quote": "He gets tremendously be-fogged in the process, but that is no matter -",
+        "title": "The Breitmann Ballads",
+        "author": "Charles Godfrey Leland"
+      }
+    ],
+    "meta": [
+      {
+        "quote": "End of Project Gutenberg's The Princess of Cleves, by Madame de Lafayette",
+        "title": "The Princess of Cleves",
+        "author": "Madame de La Fayette"
+      },
+      {
+        "quote": "End of Project Gutenberg’s The Duchesse de Langeais, by Honore de Balzac",
+        "title": "The Duchesse of Langeais",
+        "author": "Honoré de Balzac"
+      },
+      {
+        "quote": "The nervousness produced by sleepless nights and days of anxious fears increased the horrors of my situation to such a degree, that I at length wrote a letter t",
+        "title": "The Purcell Papers — Volume 2",
+        "author": "Joseph Sheridan Le Fanu"
+      },
+      {
+        "quote": "Author of \"The Wizard of Oz,\" \"The Life and Adventures of Santa Claus,\" \"The Magical Monarch of Mo,\" Etc.",
+        "title": "The Enchanted Island of Yew",
+        "author": "L. Frank Baum"
+      },
+      {
+        "quote": "End of Project Gutenberg's A Kidnapped Santa Claus, by L.",
+        "title": "A Kidnapped Santa Claus",
+        "author": "L. Frank Baum"
+      }
+    ],
+    "nosource": [],
+    "empty": []
+  },
+  "rules": {
+    "min_chars": 40,
+    "min_words": 6,
+    "drop": [
+      "dup",
+      "short",
+      "cut",
+      "meta",
+      "nosource",
+      "empty"
+    ],
+    "no_new_labels": true
+  },
+  "written": 92909
+}

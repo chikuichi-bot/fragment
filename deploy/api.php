@@ -5,6 +5,58 @@ header('Access-Control-Allow-Origin: *');
 $action = isset($_GET['action']) ? $_GET['action'] : 'random';
 $mode = isset($_GET['mode']) ? $_GET['mode'] : 'short'; // short, long, both
 
+// 切れ・メタを落とす（分類は増やさない）。正本: scripts/gutenberg_clean.py
+function fragments_sanitize_author($raw) {
+    $t = trim((string)$raw);
+    $t = preg_replace('/,?\s*\(?\d{3,4}\s*[–—-]\s*\d{2,4}\)?\s*$/u', '', $t);
+    $t = preg_replace('/\s*\[\d{1,6}\]\s*$/', '', $t);
+    return trim($t, " ,;");
+}
+function fragments_sanitize_title($raw) {
+    $t = trim((string)$raw);
+    $t = preg_replace('/^project gutenberg\'?s\s+/i', '', $t);
+    $t = preg_replace('/\s*\[\d{1,6}\]\s*$/', '', $t);
+    return trim($t, " ,;");
+}
+function fragments_is_keepable($quote, $author, $title) {
+    $q = trim((string)$quote);
+    if ($q === '') { return false; }
+    if (preg_match('/project gutenberg|gutenberg\.org|this ebook|produced by |transcriber|proofread|end of (the )?project|start of (this|the) project|copyright |all rights reserved|illustrated by |^author of\b|^translated (from|by)\b|^edited by\b|^prepared by\b|\[illustration|^contents\.?$|^preface\.?$|^introduction\.?$|^chapter [ivxlcdm0-9]+\b|isbn|https?:\/\/|www\./i', $q)) {
+        return false;
+    }
+    if (strlen($q) < 40) { return false; }
+    if (preg_match_all("/[A-Za-zÀ-ÿ']+/u", $q) < 6) { return false; }
+    $last = substr($q, -1);
+    if (in_array($last, [',', ';', ':', '—', '–', '-'], true)) { return false; }
+    if (preg_match('/\p{L}/u', $last)) { return false; }
+    if (in_array($last, ['"', "'", '”', '’'], true) && preg_match('/\p{L}/u', substr($q, -2, 1))) { return false; }
+    $a = fragments_sanitize_author($author);
+    $t = fragments_sanitize_title($title);
+    $placeholders = ['', 'unknown', 'n/a', 'na', 'none', 'null', '-', '—', 'system', 'anonymous', 'anon'];
+    if (in_array(strtolower($a), $placeholders, true) && in_array(strtolower($t), $placeholders, true)) {
+        return false;
+    }
+    return true;
+}
+function fragments_clean_row($row) {
+    if (!is_array($row)) { return null; }
+    $quote = isset($row['quote']) ? $row['quote'] : '';
+    $author = isset($row['author']) ? $row['author'] : '';
+    $title = isset($row['title']) ? $row['title'] : '';
+    if (!fragments_is_keepable($quote, $author, $title)) { return null; }
+    $row['author'] = fragments_sanitize_author($author);
+    $row['title'] = fragments_sanitize_title($title);
+    return $row;
+}
+function fragments_filter_rows($rows) {
+    $out = [];
+    foreach ($rows as $row) {
+        $clean = fragments_clean_row($row);
+        if ($clean !== null) { $out[] = $clean; }
+    }
+    return $out;
+}
+
 // 🌟 フォルダのパス設定
 $short_dir = __DIR__; // 現在のフォルダ (fragments/)
 $long_dir = __DIR__ . '/literary_fragments_long.db'; // 長文用のフォルダ
@@ -44,9 +96,20 @@ if ($action === 'random') {
     $random_id = mt_rand(1, $max_id);
     
     // すでにファイルで長さが分かれているので、文字数制限なしで最速取得
-    $stmt = $pdo->prepare("SELECT quote, author, title FROM quotes WHERE id >= :id LIMIT 1");
+    $stmt = $pdo->prepare("SELECT quote, author, title FROM quotes WHERE id >= :id LIMIT 12");
     $stmt->execute([':id' => $random_id]);
-    $quote = $stmt->fetch(PDO::FETCH_ASSOC);
+    $quote = null;
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $clean = fragments_clean_row($row);
+        if ($clean !== null) { $quote = $clean; break; }
+    }
+    if ($quote === null) {
+        $stmt = $pdo->query("SELECT quote, author, title FROM quotes ORDER BY RANDOM() LIMIT 24");
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $clean = fragments_clean_row($row);
+            if ($clean !== null) { $quote = $clean; break; }
+        }
+    }
     
     echo json_encode($quote ? $quote : ["error" => "No quotes found."]);
 }
@@ -77,7 +140,7 @@ elseif ($action === 'search') {
         
         $stmt = $pdo->prepare($sql);
         $stmt->execute([':kw' => $like_keyword]);
-        $results = array_merge($results, $stmt->fetchAll(PDO::FETCH_ASSOC));
+        $results = array_merge($results, fragments_filter_rows($stmt->fetchAll(PDO::FETCH_ASSOC)));
         
         // 100件見つかったらそこで検索終了
         if (count($results) >= 100) break;
@@ -119,7 +182,7 @@ elseif ($action === 'atmosphere') {
         $sql = "SELECT quote, author, title FROM quotes WHERE (" . implode(" OR ", $conditions) . ") LIMIT " . (150 - count($results));
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
-        $results = array_merge($results, $stmt->fetchAll(PDO::FETCH_ASSOC));
+        $results = array_merge($results, fragments_filter_rows($stmt->fetchAll(PDO::FETCH_ASSOC)));
         if (count($results) >= 150) break;
     }
 
