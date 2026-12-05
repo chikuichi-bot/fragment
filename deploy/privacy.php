@@ -303,6 +303,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="card" id="support">
                 <span class="lang-label">サポート / Support</span>
                 <p>不具合のご報告・ご質問・ご要望は、下のフォームからお送りください。直接メールでも受け付けています。</p>
+                <p>ご感想・直してほしい点・アイデアも歓迎です。不具合報告だけでなく、使ってみた感想や「こうなったらいいな」も気軽に書いてください。</p>
                 <p>
                     制作: ラガード研究所 / Lagado Research Institute<br>
                     メール: <a class="mail" href="mailto:lagadolab@gmail.com">lagadolab@gmail.com</a>
@@ -346,7 +347,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
                     <div class="form-group">
                         <label for="message">お問い合わせ内容 / Message</label>
-                        <textarea id="message" name="message" rows="7" required maxlength="5000" placeholder="どんな操作のあと、何が起きたかなど、できるだけ具体的に…"></textarea>
+                        <textarea id="message" name="message" rows="7" required maxlength="5000" placeholder="ご感想、修正してほしい点、アイデアなど…"></textarea>
                     </div>
                     <button type="submit" class="btn-submit">送信する / Send</button>
                 </form>
